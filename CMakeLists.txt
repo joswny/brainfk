@@ -28,28 +28,25 @@ include(cmake/Testing.cmake)
 
 # Third party modules
 add_subdirectory(third_party/fmt)
-# struggling to isolate this line out of the commit where it isnt needed. cant figure out any other way.
-# add_subdirectory(third_party/CLI11)
+add_subdirectory(third_party/CLI11)
 
 
 message(STATUS "[Brainfk] Running subprojects")
 
 # Subprojects
 add_subdirectory(core)
-# struggling to isolate these lines out of the commit where they arent needed. cant figure out any other way.
-# add_subdirectory(lang)
-# add_subdirectory(runtime)
-# add_subdirectory(compiler)
-# add_subdirectory(brainfk_cli)
+add_subdirectory(lang)
+add_subdirectory(runtime)
+add_subdirectory(compiler)
+add_subdirectory(brainfk_cli)
 
 if (BRAINFK_BUILD_TESTING)
     brainfk_setup_testing()
     add_subdirectory(test_main)
     add_subdirectory(core/tests)
-    # struggling to isolate these lines out of the commit where they arent needed. cant figure out any other way.
-    #    add_subdirectory(lang/tests)
-    #    add_subdirectory(runtime/tests)
-    #    add_subdirectory(compiler/tests)
+    add_subdirectory(lang/tests)
+    add_subdirectory(runtime/tests)
+    add_subdirectory(compiler/tests)
 endif ()
 
 message(STATUS "[Brainfk] Finished subprojects")
